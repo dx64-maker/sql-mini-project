@@ -1,0 +1,185 @@
+---
+title: "The Pulse of US Aviation: Reliability, Rhythm, and Risks"
+author: "Student Name"
+date: "`r Sys.Date()`"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    self-contained: true
+---
+
+```{r}
+library(tidyverse)
+library(knitr)
+library(scales)
+
+# --- LOAD DATA ---
+# Reading the specific CSV files uploaded for the project
+q1_max_delay <- read_csv("Q1-max_delay.csv")
+q2_max_early <- read_csv("Q2-max_earlydepartures.csv")
+q3_day_flights <- read_csv("Q3-day_flights.csv")
+q4_highest_avg <- read_csv("Q4-highest_avg_delay.csv")
+q5_each_avg <- read_csv("Q5-each_avg_delay.csv")
+q6b_cancel <- read_csv("Q6b-each_ifo_canceled.csv")
+q7_trends <- read_csv("Q7-3days.csv")
+```
+
+# Introduction
+
+Air travel is the backbone of modern connectivity, but for the average traveler, it often feels like a gamble against uncertainty. Will the flight be on time? Will it be cancelled?
+
+This report analyzes data from the **US Department of Transportation's Airline On-Time Statistics**, specifically exploring the "Fact Table" of flight records. By integrating dimension tables for Airlines, Airports, and Cancellation reasons, we aim to uncover the hidden patterns in flight volume and reliability.
+
+**Key Insights:**
+
+1.  **The "Monday Rush":** The system is under the most pressure at the start of the work week.
+
+2.  **The Weather Factor:** Weather remains the single biggest disruptor for cancellations at major hubs.
+
+3.  **Local "Pain Points":** Even reliable airlines have specific airports where they consistently struggle.
+
+# Part 1: The Rhythm of the Skies
+
+Flight volume is not constant; it follows a predictable "heartbeat" dictated by business and leisure demand. Understanding this rhythm is the first step in predicting system stress.
+
+## The Busiest Days (Q3)
+
+Our analysis ranks the days of the week by total flight volume. Contrary to the belief that Fridays are the busiest, the data reveals that **Monday** holds the top spot for air traffic volume.--- LOAD DATA ---
+
+```{r}
+# Reordering DayOfWeek based on the BusyRank to display roughly logically or by volume
+q3_day_flights %>%
+  mutate(DayOfWeek = fct_reorder(DayOfWeek, NumFlights, .desc = TRUE)) %>%
+  ggplot(aes(x = DayOfWeek, y = NumFlights, fill = DayOfWeek)) +
+  geom_col(show.legend = FALSE) +
+  geom_text(aes(label = comma(NumFlights)), vjust = -0.5) +
+  scale_y_continuous(labels = comma) +
+  scale_fill_brewer(palette = "Blues", direction = -1) +
+  labs(title = "Flight Volume by Day of Week",
+       subtitle = "Monday leads as the busiest day for air travel",
+       x = "Day of Week",
+       y = "Total Flights") +
+  theme_minimal()
+```
+
+## Daily Trends & Moving Averages (Q7)
+
+Looking at the daily timeline, we can observe the volatility in flight counts. To smooth out daily fluctuations and identify broader trends, we calculated a **3-day moving average** for the preceding days.
+
+```{r}
+# Converting FlightDate to date object if needed
+library(dplyr)
+library(ggplot2)
+library(scales)
+
+q7_trends_clean <- q7_trends %>%
+  mutate(
+    FlightDate = as.Date(FlightDate),
+    NumFlights = as.numeric(NumFlights),               # force numeric
+    AvgFlightsPrev3Days = as.numeric(AvgFlightsPrev3Days)  # force numeric
+  )
+
+
+ggplot(q7_trends_clean, aes(x = FlightDate)) +
+  geom_line(aes(y = NumFlights, color = "Daily Flights"), alpha = 0.4) +
+  geom_line(aes(y = AvgFlightsPrev3Days, color = "3-Day Moving Avg"), size = 1.2) +
+  scale_color_manual(values = c("Daily Flights" = "gray50", "3-Day Moving Avg" = "#E74C3C")) +
+  scale_y_continuous(labels = comma) +
+  labs(title = "Daily Flight Volume vs. 3-Day Moving Average",
+       subtitle = "Smoothing the volatility to reveal capacity trends",
+       x = "Date",
+       y = "Number of Flights",
+       color = "Metric") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+# Part 2: Disruption & Reliability
+
+When the system breaks, it usually breaks for specific reasons. We analyzed cancellations and delays to understand the "why" and "where".
+
+## Why We Stay Grounded (Q6)
+
+By aggregating cancellation data across all airports, we can identify the primary culprit for cancelled flights. The data (Q6) highlights **Weather** as the dominant reason for cancellations at major hubs like Charlotte (CLT) and Atlanta (ATL).
+
+```{r}
+# Aggregating cancellations by reason across all airports for a summary view
+q6_summary <- q6b_cancel %>%
+  group_by(CancelReason) %>%
+  summarise(TotalCancel = sum(NumCancel)) %>%
+  arrange(desc(TotalCancel))
+
+ggplot(q6_summary, aes(x = reorder(CancelReason, TotalCancel), y = TotalCancel)) +
+  geom_col(fill = "#8E44AD") +
+  coord_flip() +
+  geom_text(aes(label = comma(TotalCancel)), hjust = -0.1) +
+  labs(title = "Top Reasons for Flight Cancellations",
+       subtitle = "Weather is the overwhelming cause of grounded flights",
+       x = "Cancellation Reason",
+       y = "Total Cancellations") +
+  theme_minimal()
+```
+
+## The "Worst" Airport for Delays (Q4)
+
+If we look at average departure delays (accounting for early departures as 0 delay), one airport stands out as having the highest average delay time.
+
+```{r}
+q4_highest_avg %>%
+  select(AirportName, AirportCode, AvgDepDelayMinutes) %>%
+  kable(caption = "Airport with Highest Average Departure Delay",
+        col.names = c("Airport Name", "Code", "Avg Delay (Min)"),
+        digits = 1)
+```
+
+**Insight:** Travelers departing from `r q4_highest_avg$AirportName[1]` face the highest probability of systemic delay, averaging over `r round(q4_highest_avg$AvgDepDelayMinutes[1], 1)` minutes per flight.
+
+# Part 3: Airline Performance Extremes
+
+Finally, we examine the airlines themselves. Performance varies wildly, from massive delays to impressive early arrivals.
+
+## Best vs. Worst: Airline Extremes (Q1 & Q2)
+
+We compared the single **maximum delay** recorded for each airline against their best **early departure** performance. This highlights the volatility of each carrier.
+
+```{r}
+# Prepare data for plotting
+# We will join Q1 and Q2 to compare the extremes for each airline
+airline_performance <- full_join(q1_max_delay, q2_max_early, by = "AirlineName") %>%
+  pivot_longer(cols = c(MaxDepDelayMinutes, MaxEarlyDepartureMinutes),
+               names_to = "Metric",
+               values_to = "Minutes") %>%
+  mutate(Minutes = if_else(Metric == "MaxEarlyDepartureMinutes", -Minutes, Minutes))
+
+ggplot(airline_performance, aes(x = reorder(AirlineName, Minutes), y = Minutes, fill = Metric)) +
+  geom_bar(stat = "identity") +
+  coord_flip() +
+  scale_fill_manual(values = c("MaxDepDelayMinutes" = "#C0392B", "MaxEarlyDepartureMinutes" = "#27AE60"),
+                    labels = c("Max Delay (Bad)", "Max Early (Good)")) +
+  labs(title = "Airline Performance Extremes",
+       subtitle = "Comparison of the longest delay vs. earliest arrival for each carrier",
+       x = "Airline",
+       y = "Minutes (+ Delay / - Early)") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+## Airline-Specific "Pain Points" (Q5)
+
+Even major airlines have specific airports where they struggle the most. The table below identifies the airport where each airline recorded its **highest average delay**.
+
+```{r}
+q5_each_avg %>%
+  arrange(desc(Avg_Delay)) %>%
+  head(10) %>%
+  kable(caption = "Top 10 Airline-Airport Combinations with Highest Avg Delays",
+        col.names = c("Airline", "Problem Airport", "Avg Delay (Min)"),
+        digits = 1)
+```
+
+# Conclusion
+
+The data tells a clear story: US air travel is a system defined by its **weekly volume cycles** and **vulnerability to weather**. While Monday brings the highest volume, specific airports and airlines introduce distinct risks. Travelers looking to minimize disruption should avoid peak volume days and be wary of the specific "pain point" airports identified in our analysis.

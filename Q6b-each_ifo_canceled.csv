@@ -1,0 +1,307 @@
+AirportName,AirportCode,CancelReason,NumCancel
+"Charlotte, NC: Charlotte Douglas International",CLT,Weather,764
+"Atlanta, GA: Hartsfield-Jackson Atlanta International",ATL,Weather,691
+"Boston, MA: Logan International",BOS,Weather,653
+"New York, NY: LaGuardia",LGA,Weather,649
+"Newark, NJ: Newark Liberty International",EWR,Weather,529
+"New York, NY: John F. Kennedy International",JFK,Weather,438
+"Minneapolis, MN: Minneapolis-St Paul International",MSP,Weather,397
+"Chicago, IL: Chicago O'Hare International",ORD,Weather,397
+"Houston, TX: George Bush Intercontinental/Houston",IAH,Weather,389
+"Dallas/Fort Worth, TX: Dallas/Fort Worth International",DFW,Weather,338
+"Philadelphia, PA: Philadelphia International",PHL,Weather,337
+"Washington, DC: Ronald Reagan Washington National",DCA,Weather,326
+"Chicago, IL: Chicago Midway International",MDW,Weather,262
+"Charleston, SC: Charleston AFB/International",CHS,Weather,227
+"Raleigh/Durham, NC: Raleigh-Durham International",RDU,Weather,191
+"Denver, CO: Denver International",DEN,Weather,184
+"Houston, TX: William P Hobby",HOU,Weather,171
+"Orlando, FL: Orlando International",MCO,Weather,170
+"Fort Lauderdale, FL: Fort Lauderdale-Hollywood International",FLL,Weather,167
+"Baltimore, MD: Baltimore/Washington International Thurgood Marshall",BWI,Weather,162
+"San Francisco, CA: San Francisco International",SFO,Weather,162
+"Nashville, TN: Nashville International",BNA,Weather,153
+"New Orleans, LA: Louis Armstrong New Orleans International",MSY,Weather,148
+"Los Angeles, CA: Los Angeles International",LAX,Weather,147
+"Detroit, MI: Detroit Metro Wayne County",DTW,Weather,140
+"Miami, FL: Miami International",MIA,Weather,128
+"Norfolk, VA: Norfolk International",ORF,Weather,127
+"Tampa, FL: Tampa International",TPA,Weather,122
+"Hartford, CT: Bradley International",BDL,Weather,117
+"Austin, TX: Austin - Bergstrom International",AUS,Weather,97
+"Phoenix, AZ: Phoenix Sky Harbor International",PHX,Weather,90
+"Washington, DC: Washington Dulles International",IAD,Weather,88
+"Dallas, TX: Dallas Love Field",DAL,Weather,87
+"Columbus, OH: John Glenn Columbus International",CMH,Weather,82
+"Buffalo, NY: Buffalo Niagara International",BUF,Weather,81
+"West Palm Beach/Palm Beach, FL: Palm Beach International",PBI,Weather,80
+"Las Vegas, NV: McCarran International",LAS,Weather,79
+"Providence, RI: Theodore Francis Green State",PVD,Weather,79
+"St. Louis, MO: St Louis Lambert International",STL,Weather,77
+"Fort Myers, FL: Southwest Florida International",RSW,Weather,76
+"San Diego, CA: San Diego International",SAN,Weather,71
+"Jacksonville, FL: Jacksonville International",JAX,Weather,70
+"Cleveland, OH: Cleveland-Hopkins International",CLE,Weather,69
+"Indianapolis, IN: Indianapolis International",IND,Weather,67
+"Pittsburgh, PA: Pittsburgh International",PIT,Weather,66
+"Salt Lake City, UT: Salt Lake City International",SLC,Weather,66
+"Seattle, WA: Seattle/Tacoma International",SEA,Weather,65
+"San Antonio, TX: San Antonio International",SAT,Weather,64
+"Savannah, GA: Savannah/Hilton Head International",SAV,Weather,63
+"Aspen, CO: Aspen Pitkin County Sardy Field",ASE,Weather,60
+"Richmond, VA: Richmond International",RIC,Weather,56
+"Kansas City, MO: Kansas City International",MCI,Weather,55
+"Cincinnati, OH: Cincinnati/Northern Kentucky International",CVG,Weather,52
+"Memphis, TN: Memphis International",MEM,Weather,51
+"Portland, ME: Portland International Jetport",PWM,Weather,50
+"Syracuse, NY: Syracuse Hancock International",SYR,Weather,46
+"White Plains, NY: Westchester County",HPN,Weather,41
+"Louisville, KY: Louisville Muhammad Ali International",SDF,Weather,41
+"Myrtle Beach, SC: Myrtle Beach International",MYR,Weather,40
+"Burlington, VT: Burlington International",BTV,Weather,37
+"Islip, NY: Long Island MacArthur",ISP,Weather,37
+"Oakland, CA: Metropolitan Oakland International",OAK,Carrier,34
+"Wilmington, NC: Wilmington International",ILM,Weather,33
+"Milwaukee, WI: General Mitchell International",MKE,Weather,33
+"Manchester, NH: Manchester-Boston Regional",MHT,Weather,31
+"Omaha, NE: Eppley Airfield",OMA,Weather,31
+"Birmingham, AL: Birmingham-Shuttlesworth International",BHM,Weather,29
+"Burbank, CA: Bob Hope",BUR,Carrier,29
+"Portland, OR: Portland International",PDX,Weather,29
+"Dayton, OH: James M Cox/Dayton International",DAY,Weather,28
+"Greensboro/High Point, NC: Piedmont Triad International",GSO,Weather,27
+"San Juan, PR: Luis Munoz Marin International",SJU,Weather,27
+"San Jose, CA: Norman Y. Mineta San Jose International",SJC,Carrier,25
+"Grand Rapids, MI: Gerald R. Ford International",GRR,Weather,24
+"Jacksonville/Camp Lejeune, NC: Albert J Ellis",OAJ,Weather,24
+"Rochester, NY: Greater Rochester International",ROC,Weather,24
+"Fayetteville, AR: Northwest Arkansas Regional",XNA,Weather,24
+"Jackson/Vicksburg, MS: Jackson Medgar Wiley Evers International",JAN,Weather,22
+"Mobile, AL: Mobile Regional",MOB,Weather,22
+"Newport News/Williamsburg, VA: Newport News/Williamsburg International",PHF,Weather,22
+"Madison, WI: Dane County Regional-Truax Field",MSN,Weather,21
+"Baton Rouge, LA: Baton Rouge Metropolitan/Ryan Field",BTR,Carrier,20
+"Charleston/Dunbar, WV: Yeager",CRW,Weather,20
+"Albany, NY: Albany International",ALB,Weather,19
+"Little Rock, AR: Bill and Hillary Clinton Nat Adams Field",LIT,Weather,19
+"Montgomery, AL: Montgomery Regional",MGM,Weather,19
+"Pensacola, FL: Pensacola International",PNS,Weather,19
+"South Bend, IN: South Bend International",SBN,Weather,19
+"Bangor, ME: Bangor International",BGR,"National Air System",18
+"Corpus Christi, TX: Corpus Christi International",CRP,Weather,18
+"Huntsville, AL: Huntsville International-Carl T Jones Field",HSV,Weather,18
+"Lexington, KY: Blue Grass",LEX,Weather,18
+"Santa Ana, CA: John Wayne Airport-Orange County",SNA,Weather,18
+"Sarasota/Bradenton, FL: Sarasota/Bradenton International",SRQ,Weather,18
+"Sun Valley/Hailey/Ketchum, ID: Friedman Memorial",SUN,Weather,18
+"Knoxville, TN: McGhee Tyson",TYS,Weather,18
+"Sioux Falls, SD: Joe Foss Field",FSD,Weather,17
+"Greer, SC: Greenville-Spartanburg International",GSP,Weather,17
+"Oklahoma City, OK: Will Rogers World",OKC,Weather,17
+"Boise, ID: Boise Air Terminal",BOI,Weather,16
+"Akron, OH: Akron-Canton Regional",CAK,Weather,16
+"El Paso, TX: El Paso International",ELP,Weather,16
+"Moline, IL: Quad City International",MLI,Weather,16
+"Springfield, MO: Springfield-Branson National",SGF,Weather,16
+"Chattanooga, TN: Lovell Field",CHA,Weather,15
+"Champaign/Urbana, IL: University of Illinois/Willard",CMI,Weather,15
+"Marquette, MI: Sawyer International",MQT,Weather,15
+"Peoria, IL: General Downing - Peoria International",PIA,Weather,15
+"Sacramento, CA: Sacramento International",SMF,Weather,15
+"Tallahassee, FL: Tallahassee International",TLH,Weather,15
+"Atlantic City, NJ: Atlantic City International",ACY,Weather,14
+"Asheville, NC: Asheville Regional",AVL,Weather,14
+"Des Moines, IA: Des Moines International",DSM,Weather,14
+"Evansville, IN: Evansville Regional",EVV,Weather,14
+"Lafayette, LA: Lafayette Regional Paul Fournet Field",LFT,Weather,14
+"San Luis Obispo, CA: San Luis County Regional",SBP,Weather,14
+"Albuquerque, NM: Albuquerque International Sunport",ABQ,Weather,13
+"Kalamazoo, MI: Kalamazoo/Battle Creek International",AZO,Weather,13
+"Cedar Rapids/Iowa City, IA: The Eastern Iowa",CID,Weather,13
+"Gulfport/Biloxi, MS: Gulfport-Biloxi International",GPT,Weather,13
+"New Haven, CT: Tweed New Haven",HVN,Weather,13
+"Harrisburg, PA: Harrisburg International",MDT,Weather,13
+"Medford, OR: Rogue Valley International - Medford",MFR,Weather,13
+"Mission/McAllen/Edinburg, TX: McAllen Miller International",MFE,Weather,12
+"Pellston, MI: Pellston Regional Airport of Emmet County",PLN,Weather,12
+"Tulsa, OK: Tulsa International",TUL,Weather,12
+"Charlottesville, VA: Charlottesville Albemarle",CHO,Weather,11
+"Fort Wayne, IN: Fort Wayne International",FWA,Weather,11
+"Spokane, WA: Spokane International",GEG,Weather,11
+"Rapid City, SD: Rapid City Regional",RAP,Weather,11
+"Shreveport, LA: Shreveport Regional",SHV,Weather,11
+"Bismarck/Mandan, ND: Bismarck Municipal",BIS,Weather,10
+"New Bern/Morehead/Beaufort, NC: Coastal Carolina Regional",EWN,Weather,10
+"Fargo, ND: Hector International",FAR,Weather,10
+"Fayetteville, NC: Fayetteville Regional/Grannis Field",FAY,Weather,10
+"Flint, MI: Bishop International",FNT,Weather,10
+"Killeen, TX: Robert Gray AAF",GRK,Carrier,10
+"Midland/Odessa, TX: Midland International Air and Space Port",MAF,Weather,10
+"Kahului, HI: Kahului Airport",OGG,Carrier,10
+"Tucson, AZ: Tucson International",TUS,Weather,10
+"Anchorage, AK: Ted Stevens Anchorage International",ANC,Weather,9
+"Daytona Beach, FL: Daytona Beach International",DAB,Weather,9
+"Harlingen/San Benito, TX: Valley International",HRL,Weather,9
+"Laredo, TX: Laredo International",LRD,Weather,9
+"Roanoke, VA: Roanoke Blacksburg Regional Woodrum Field",ROA,Weather,9
+"Alexandria, LA: Alexandria International",AEX,Weather,8
+"Amarillo, TX: Rick Husband Amarillo International",AMA,Carrier,8
+"Bloomington/Normal, IL: Central Il Regional Airport at Bloomington",BMI,Weather,8
+"Juneau, AK: Juneau International",JNU,Weather,8
+"Bend/Redmond, OR: Roberts Field",RDM,Weather,8
+"Reno, NV: Reno/Tahoe International",RNO,Carrier,8
+"Rochester, MN: Rochester International",RST,Weather,8
+"Newburgh/Poughkeepsie, NY: New York Stewart International",SWF,Weather,8
+"Trenton, NJ: Trenton Mercer",TTN,Weather,8
+"Quincy, IL: Quincy Regional-Baldwin Field",UIN,Weather,8
+"Scranton/Wilkes-Barre, PA: Wilkes Barre Scranton International",AVP,Weather,7
+"Cape Girardeau, MO: Cape Girardeau Regional",CGI,Weather,7
+"Lubbock, TX: Lubbock Preston Smith International",LBB,Weather,7
+"Long Beach, CA: Long Beach Airport",LGB,Carrier,7
+"Lihue, HI: Lihue Airport",LIH,Carrier,7
+"Monterey, CA: Monterey Regional",MRY,Weather,7
+"Ontario, CA: Ontario International",ONT,Carrier,7
+"St. Petersburg, FL: St Pete Clearwater International",PIE,Weather,7
+"Pasco/Kennewick/Richland, WA: Tri Cities",PSC,Carrier,7
+"Toledo, OH: Toledo Express",TOL,Weather,7
+"Tyler, TX: Tyler Pounds Regional",TYR,Weather,7
+"Valparaiso, FL: Eglin AFB Destin Fort Walton Beach",VPS,Weather,7
+"Brownsville, TX: Brownsville South Padre Island International",BRO,Weather,6
+"Columbia, SC: Columbia Metropolitan",CAE,Weather,6
+"College Station/Bryan, TX: Easterwood Field",CLL,Weather,6
+"Colorado Springs, CO: City of Colorado Springs Municipal",COS,Carrier,6
+"Duluth, MN: Duluth International",DLH,Weather,6
+"Panama City, FL: Northwest Florida Beaches International",ECP,Weather,6
+"Eagle, CO: Eagle County Regional",EGE,Weather,6
+"Escanaba, MI: Delta County",ESC,Weather,6
+"Honolulu, HI: Daniel K Inouye International",HNL,Carrier,6
+"Joplin, MO: Joplin Regional",JLN,Weather,6
+"Jamestown, ND: Jamestown Regional",JMS,Weather,6
+"Melbourne, FL: Melbourne International",MLB,Weather,6
+"Paducah, KY: Barkley Regional",PAH,Weather,6
+"Palm Springs, CA: Palm Springs International",PSP,Weather,6
+"Santa Barbara, CA: Santa Barbara Municipal",SBA,Weather,6
+"Sanford, FL: Orlando Sanford International",SFB,Weather,6
+"Santa Rosa, CA: Charles M. Schulz - Sonoma County",STS,Weather,6
+"Bozeman, MT: Bozeman Yellowstone International",BZN,Weather,5
+"Columbia, MO: Columbia Regional",COU,Weather,5
+"Dubuque, IA: Dubuque Regional",DBQ,Weather,5
+"Fresno, CA: Fresno Yosemite International",FAT,Carrier,5
+"Gainesville, FL: Gainesville Regional",GNV,Weather,5
+"Wichita, KS: Wichita Dwight D Eisenhower National",ICT,Weather,5
+"Jackson, WY: Jackson Hole",JAC,Weather,5
+"Kona, HI: Ellison Onizuka Kona International at Keahole",KOA,Carrier,5
+"Lansing, MI: Capital Region International",LAN,Weather,5
+"Texarkana, AR: Texarkana Regional-Webb Field",TXK,Weather,5
+"Waco, TX: Waco Regional",ACT,Weather,4
+"Kodiak, AK: Kodiak Airport",ADQ,Weather,4
+"Augusta, GA: Augusta Regional at Bush Field",AGS,Weather,4
+"Billings, MT: Billings Logan International",BIL,Weather,4
+"Brunswick, GA: Brunswick Golden Isles",BQK,Weather,4
+"Aguadilla, PR: Rafael Hernandez",BQN,Weather,4
+"Brainerd, MN: Brainerd Lakes Regional",BRD,Weather,4
+"Durango, CO: Durango La Plata County",DRO,Weather,4
+"Key West, FL: Key West International",EYW,Weather,4
+"Green Bay, WI: Green Bay Austin Straubel International",GRB,Weather,4
+"Grand Island, NE: Central Nebraska Regional",GRI,Carrier,4
+"Hibbing, MN: Range Regional",HIB,Weather,4
+"Niagara Falls, NY: Niagara Falls International",IAG,Weather,4
+"International Falls, MN: Falls International Einarson Field",INL,Weather,4
+"Lake Charles, LA: Lake Charles Regional",LCH,"National Air System",4
+"Lincoln, NE: Lincoln Airport",LNK,Weather,4
+"Lynchburg, VA: Lynchburg Regional/Preston Glenn Field",LYH,Weather,4
+"Muskegon, MI: Muskegon County",MKG,Weather,4
+"Monroe, LA: Monroe Regional",MLU,"National Air System",4
+"Mammoth Lakes, CA: Mammoth Lakes Airport",MMH,Weather,4
+"Minot, ND: Minot International",MOT,Weather,4
+"Punta Gorda, FL: Punta Gorda Airport",PGD,Weather,4
+"Petersburg, AK: Petersburg James A Johnson",PSG,Weather,4
+"Rhinelander, WI: Rhinelander/Oneida County",RHI,Weather,4
+"Springfield, IL: Abraham Lincoln Capital",SPI,Weather,4
+"Sioux City, IA: Sioux Gateway Brig Gen Bud Day Field",SUX,Weather,4
+"Traverse City, MI: Cherry Capital",TVC,Weather,4
+"Aberdeen, SD: Aberdeen Regional",ABR,Weather,3
+"Albany, GA: Southwest Georgia Regional",ABY,"National Air System",3
+"Alpena, MI: Alpena County Regional",APN,Weather,3
+"Appleton, WI: Appleton International",ATW,"National Air System",3
+"Binghamton, NY: Greater Binghamton/Edwin A. Link Field",BGM,Weather,3
+"Beaumont/Port Arthur, TX: Jack Brooks Regional",BPT,Weather,3
+"Hancock/Houghton, MI: Houghton County Memorial",CMX,Weather,3
+"Mosinee, WI: Central Wisconsin",CWA,Weather,3
+"Eau Claire, WI: Chippewa Valley Regional",EAU,Weather,3
+"Fairbanks, AK: Fairbanks International",FAI,Carrier,3
+"Grand Forks, ND: Grand Forks International",GFK,Weather,3
+"Idaho Falls, ID: Idaho Falls Regional",IDA,Weather,3
+"Iron Mountain/Kingsfd, MI: Ford",IMT,Weather,3
+"Saginaw/Bay City/Midland, MI: MBS International",MBS,Weather,3
+"Meridian, MS: Key Field",MEI,Weather,3
+"Plattsburgh, NY: Plattsburgh International",PBG,Weather,3
+"Hattiesburg/Laurel, MS: Hattiesburg-Laurel Regional",PIB,"National Air System",3
+"Ponce, PR: Mercedita",PSE,Carrier,3
+"Roswell, NM: Roswell International Air Center",ROW,Carrier,3
+"Sitka, AK: Sitka Rocky Gutierrez",SIT,Carrier,3
+"San Angelo, TX: San Angelo Regional/Mathis Field",SJT,Weather,3
+"Wrangell, AK: Wrangell Airport",WRG,Weather,3
+"Allentown/Bethlehem/Easton, PA: Lehigh Valley International",ABE,Weather,2
+"Abilene, TX: Abilene Regional",ABI,Weather,2
+"Bethel, AK: Bethel Airport",BET,Weather,2
+"Bakersfield, CA: Meadows Field",BFL,Weather,2
+"Bellingham, WA: Bellingham International",BLI,Weather,2
+"Cordova, AK: Merle K Mudhole Smith",CDV,Weather,2
+"Columbus, GA: Columbus Airport",CSG,"National Air System",2
+"Dothan, AL: Dothan Regional",DHN,Weather,2
+"Devils Lake, ND: Devils Lake Regional",DVL,Weather,2
+"Elko, NV: Elko Regional",EKO,Weather,2
+"Kalispell, MT: Glacier Park International",FCA,Weather,2
+"Flagstaff, AZ: Flagstaff Pulliam",FLG,Weather,2
+"Fort Smith, AR: Fort Smith Regional",FSM,Weather,2
+"Gillette, WY: Gillette Campbell County",GCC,Weather,2
+"Longview, TX: East Texas Regional",GGG,Weather,2
+"Columbus, MS: Golden Triangle Regional",GTR,Weather,2
+"Hayden, CO: Yampa Valley",HDN,Weather,2
+"Hobbs, NM: Lea County Regional",HOB,"National Air System",2
+"Williston, ND: Sloulin Field International",ISN,Weather,2
+"Hilo, HI: Hilo International",ITO,Carrier,2
+"Ketchikan, AK: Ketchikan International",KTN,Weather,2
+"Lawton/Fort Sill, OK: Lawton-Fort Sill Regional",LAW,Weather,2
+"Latrobe, PA: Arnold Palmer Regional",LBE,Weather,2
+"La Crosse, WI: La Crosse Regional",LSE,Weather,2
+"Manhattan/Ft. Riley, KS: Manhattan Regional",MHK,"National Air System",2
+"Missoula, MT: Missoula International",MSO,Weather,2
+"Montrose/Delta, CO: Montrose Regional",MTJ,Weather,2
+"Worcester, MA: Worcester Regional",ORH,Weather,2
+"Owensboro, KY: Owensboro Daviess County Regional",OWB,Weather,2
+"Redding, CA: Redding Municipal",RDD,Weather,2
+"Rock Springs, WY: Southwest Wyoming Regional",RKS,Weather,2
+"Wichita Falls, TX: Sheppard AFB/Wichita Falls Municipal",SPS,Carrier,2
+"Charlotte Amalie, VI: Cyril E King",STT,Carrier,2
+"Valdosta, GA: Valdosta Regional",VLD,"National Air System",2
+"Arcata/Eureka, CA: California Redwood Coast Humboldt County",ACV,Weather,1
+"Adak Island, AK: Adak",ADK,Weather,1
+"Waterloo, IA: Waterloo Regional",ALO,"National Air System",1
+"Phoenix, AZ: Phoenix - Mesa Gateway",AZA,Weather,1
+"Bemidji, MN: Bemidji Regional",BJI,Weather,1
+"Cedar City, UT: Cedar City Regional",CDC,Weather,1
+"Sault Ste. Marie, MI: Chippewa County International",CIU,Weather,1
+"Clarksburg/Fairmont, WV: North Central West Virginia",CKB,Weather,1
+"Eugene, OR: Mahlon Sweet Field",EUG,Weather,1
+"Garden City, KS: Garden City Regional",GCK,Weather,1
+"Grand Junction, CO: Grand Junction Regional",GJT,Carrier,1
+"Helena, MT: Helena Regional",HLN,Weather,1
+"Hays, KS: Hays Regional",HYS,Weather,1
+"Ithaca/Cortland, NY: Ithaca Tompkins Regional",ITH,Weather,1
+"Lewiston, ID: Lewiston Nez Perce County",LWS,Weather,1
+"Ogden, UT: Ogden-Hinckley",OGD,Weather,1
+"Ogdensburg, NY: Ogdensburg International",OGS,"National Air System",1
+"Nome, AK: Nome Airport",OME,Carrier,1
+"North Bend/Coos Bay, OR: Southwest Oregon Regional",OTH,Weather,1
+"Kotzebue, AK: Ralph Wien Memorial",OTZ,Weather,1
+"Pocatello, ID: Pocatello Regional",PIH,Weather,1
+"Portsmouth, NH: Portsmouth International at Pease",PSM,Weather,1
+"Santa Fe, NM: Santa Fe Municipal",SAF,Carrier,1
+"State College, PA: University Park",SCE,Weather,1
+"St. George, UT: St George Regional",SGU,Weather,1
+"Christiansted, VI: Henry E. Rohlsen",STX,Carrier,1
+"Bristol/Johnson City/Kingsport, TN: Tri Cities",TRI,Weather,1
+"Twin Falls, ID: Joslin Field - Magic Valley Regional",TWF,Weather,1
+"Yakutat, AK: Yakutat Airport",YAK,Weather,1

@@ -1,0 +1,73 @@
+---
+title: "US Airline Reliability in January 2018"
+format:
+  html:
+    toc: true
+    code-fold: true
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(scales)
+theme_set(theme_minimal())
+---
+
+## Introduction
+
+For many travelers, flying in the United States feels like rolling the dice.\
+Will the flight leave on time? Will the connection hold? Or will weather, congestion, or airline issues derail the trip?
+
+For many travelers, flying in the United States feels like rolling the dice.\
+Will the flight leave on time? Will the connection hold? Or will weather, congestion, or airline issues derail the trip?
+
+This report uses flight-level data from the **US Department of Transportation’s Airline On-Time Performance** dataset for **January 2018**. At the database level, each row in the fact table `al_perf` represents a **single flight**, with fields for:
+
+-   Airline (via `DOT_ID_Reporting_Airline`)
+
+-   Origin and destination airports
+
+-   Flight date and day of week
+
+-   Departure delay in minutes (`DepDelay`, negative if early)
+
+-   Cancellation flag and cancellation reason
+
+Dimension tables (e.g., `L_AIRLINE_ID`, `L_AIRPORT`, `L_WEEKDAYS`, `L_CANCELATION`) provide descriptive names that we used in SQL to build summary tables. Those summary outputs (Q1–Q7) were exported to CSV and form the basis of this analysis.
+
+Our goal is not to walk through each query one by one, but to build a **single coherent story** around three central questions:
+
+-   **When** is the system most under pressure? (volume and time patterns)
+
+-   **Why and where** does it break down? (cancellations and delays)
+
+-   **Which airline–airport combinations** create the biggest pain points for passengers?
+
+## Part 1: The Rhythm of the Skies
+
+Before talking about delays or cancellations, we need to understand **how busy the system is**. Congestion and volume are often the underlying drivers of stress.
+
+1.  The Busiest Days
+
+We start by counting how many flights operate on each day of the week.
+
+```{r}
+q3 <- read_csv("Q3-day_flights.csv")
+q3
+```
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).

@@ -1,0 +1,423 @@
+---
+title: "The Pulse of US Aviation: Reliability, Rhythm, and Risks"
+author: "Dun Xie"
+date: "`r Sys.Date()`"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    self-contained: true
+---
+
+```{r}
+library(tidyverse)
+library(scales)
+theme_set(theme_minimal())
+```
+
+# Introduction
+
+For many travelers, flying in the United States feels like rolling the dice.\
+Will the flight leave on time? Will the connection hold? Or will weather, congestion, or airline issues derail the trip?
+
+This report uses flight-level data from the **US Department of Transportation’s Airline On-Time Performance** dataset for **January 2018**. At the database level, each row in the fact table represents a **single flight**, with fields for:
+
+-   Airline
+
+-   Origin and destination airports
+
+-   Flight date and day of week
+
+-   Departure delay in minutes
+
+-   Cancellation flag and cancellation reason
+
+Dimension tables (e.g., `L_AIRLINE_ID`, `L_AIRPORT`, `L_WEEKDAYS`, `L_CANCELATION`) provide descriptive names that we used in SQL to build summary tables. Those summary outputs form the basis of this analysis.
+
+The goal of our report is not to walk through each query one by one, but to build a **fact** around three central questions:
+
+1.  **When** is the system most under pressure?
+
+2.  **Why and where** does it break down?
+
+3.  **Which airline–airport combinations** create the biggest pain points for passengers?
+
+### Big-Picture Takeaways
+
+Previewing our results:
+
+-   **Weekly heartbeat.** Flight volume follows a strong weekday–weekend rhythm, peaking on **Mondays** and dipping on **Saturdays**.
+
+-   **Weather dominates cancellations.** At major hubs, **weather** is by far the top reason flights are cancelled, especially in winter.
+
+-   **Local pain points.** Even generally reliable airlines have **specific airports** where they systematically experience much higher average delays.
+
+# Part 1: The Rhythm of the Skies
+
+Before talking about delays or cancellations, we need to understand **how busy the system is**. Congestion and volume are often the underlying drivers of stress.
+
+## 1.1 The Busiest Days
+
+We start by counting how many flights operate on each day of the week.
+
+```{r}
+q3 <- read_csv("Q3-day_flights.csv")
+q3
+```
+
+```{r}
+ggplot(q3,
+aes(x = reorder(DayOfWeek, NumFlights),
+y = NumFlights)) +
+geom_col(fill = "#1f77b4") +
+geom_text(aes(label = comma(NumFlights)),
+vjust = -0.3, size = 3) +
+labs(
+title = "Flight Volume by Day of Week (January 2018)",
+subtitle = "Monday is the busiest day; Saturday is the quietest",
+x = "Day of Week",
+y = "Total Flights"
+)
+```
+
+**Insights.**
+
+-   **Monday, Wednesday, and Tuesday** form the top tier of traffic, each with around 93–95k flights.
+
+-   **Friday and Thursday** form a second tier, still busy but noticeably lower.
+
+-   **Sunday** drops further, and **Saturday** is clearly the quietest day with about 60k flights.
+
+This pattern aligns with our intuition:
+
+-   Business travel tends to cluster **early in the work week**, pushing Monday to the top.
+
+-   Leisure travel boosts weekends but does not fully offset the weekday business traffic.
+
+-   From a reliability perspective, **Mondays are inherently riskier** simply because more flights are squeezed into the same infrastructure.
+
+## 1.2 Daily Trends & Moving Averages
+
+Day-of-week totals are useful, but they hide day-to-day variation. To see how volume evolves across the month, we look at daily counts and a 3-day moving average.
+
+```{r}
+q7 <- read_csv("Q7-3days.csv") |>
+mutate(FlightDate = as.Date(FlightDate))
+
+q7 <- q7 |>
+  mutate(
+    NumFlights = as.numeric(NumFlights),
+    AvgFlightsPrev3Days = as.numeric(AvgFlightsPrev3Days)
+  )
+
+q7_long <- q7 |>
+  pivot_longer(
+    cols = c(NumFlights, AvgFlightsPrev3Days),
+    names_to = "Metric",
+    values_to = "Value"
+  ) |>
+  mutate(Metric = recode(
+    Metric,
+    NumFlights = "Daily Flights",
+    AvgFlightsPrev3Days = "3-Day Moving Avg"
+  ))
+```
+
+```{r}
+ggplot(q7_long,
+       aes(x = FlightDate, y = Value, color = Metric)) +
+geom_line(size = 1) +
+geom_point(size = 1.5) +
+scale_color_manual(values = c("Daily Flights" = "grey70",
+"3-Day Moving Avg" = "firebrick")) +
+scale_y_continuous(labels = comma) +
+labs(
+title = "Daily Flight Volume vs. 3-Day Moving Average",
+subtitle = "Smoothing volatility to reveal underlying capacity patterns",
+x = "Date",
+y = "Number of Flights",
+color = "Metric"
+)
+
+```
+
+**Insights.**
+
+-   The **daily series** (gray) exhibits a repeated **weekday–weekend sawtooth**: counts spike during the work week and dip on weekends.
+
+-   The **3-day moving average** (red) smooths these oscillations, showing that the overall capacity is relatively stable with gentle rises and falls rather than abrupt shocks.
+
+-   There are **no single days** where volume suddenly explodes beyond the usual range; instead, strain builds predictably at the start of each week.
+
+From an operational standpoint:
+
+-   Airlines and airports can **anticipate stress** at the beginning of each week and staff accordingly.
+
+-   For passengers, choosing **lower-volume days** (for example, Saturday) may reduce exposure to congestion-related delays—even before we look at actual delay metrics.
+
+# Part 2: Disruption & Reliability
+
+Knowing when the system is busy is one thing. Next we may want to know: **when does it fail?**
+
+We look at both **cancellations** (flights that never take off) and **departure delays** (flights that leave late).
+
+## 2.1 Why Flights Are Cancelled
+
+First, the scale of the problem:
+
+```{r}
+q6_total <- read_csv("Q6-total_canceled.csv")
+q6_total
+
+```
+
+This is a meaningful share of all scheduled flights. For those passengers, the issue is no longer “how late” the flight is—it simply never departs.
+
+We also can identify **the most frequent cancellation reason for each departure airport** and counted how many cancellations fall into each dominant category.
+
+```{r}
+q6b <- read_csv("Q6b-each_ifo_canceled.csv")
+
+q6_reason <- q6b |>
+group_by(CancelReason) |>
+summarise(TotalCancel = sum(NumCancel), .groups = "drop")
+
+q6_reason
+
+```
+
+```{r}
+ggplot(q6_reason,
+aes(x = reorder(CancelReason, TotalCancel),
+y = TotalCancel)) +
+geom_col(fill = "#7B3C9C") +
+coord_flip() +
+scale_y_continuous(labels = comma) +
+labs(
+title = "Top Reasons for Flight Cancellations",
+subtitle = "Weather dominates as the leading cause of grounded flights",
+x = "Cancellation Reason",
+y = "Total Cancellations (across airports where it is the dominant cause)"
+)
+
+```
+
+**Insights**
+
+-   **Weather** is overwhelmingly the leading reason for cancellations at the airports where it dominates.\
+    This is not surprising in January, when snow, ice, and low visibility affect many US airports.
+
+-   **Carrier-related issues** (e.g., maintenance, crew availability) and **National Air System** issues (e.g., air-traffic-control constraints) account for far fewer cancellations in comparison.
+
+To see where this hits hardest, we look at the **top 10 airports by number of cancellations**, using each airport’s dominant reason.
+
+```{r}
+q6b_top10 <- q6b |>
+arrange(desc(NumCancel)) |>
+slice_head(n = 10)
+
+q6b_top10
+
+```
+
+```{r}
+ggplot(q6b_top10,
+aes(x = reorder(AirportName, NumCancel),
+y = NumCancel,
+fill = CancelReason)) +
+geom_col() +
+coord_flip() +
+scale_y_continuous(labels = comma) +
+labs(
+title = "Top 10 Airports by Number of Cancellations",
+subtitle = "Dominant cancellation reason shown for each airport",
+x = "Origin Airport",
+y = "Number of Cancellations",
+fill = "Dominant Reason"
+)
+
+```
+
+**Insights**
+
+-   The bulk of cancellations are concentrated at **large hubs** (e.g., big East-Coast and Midwest airports), not at small regional fields.
+
+-   At these hubs, the **dominant reason is almost always Weather**, meaning that a single winter storm can disrupt thousands of itineraries.
+
+-   These hubs also tend to be critical **connecting airports**, so cancellations here propagate through the entire network.
+
+For travelers, this means:
+
+-   Winter connections through major northern hubs are **particularly risky**.
+
+-   When possible, routing through less weather-sensitive airports or avoiding tight winter connections can significantly reduce the chance of outright cancellation.
+
+## 2.2 Persistent Delay Hotspots
+
+As we know, the cancellations are the extreme case. So, more commonly, flights leave late.
+
+```{r}
+q4 <- read_csv("Q4-highest_avg_delay.csv")
+q4
+
+```
+
+**Insight**\
+This airport exhibits an **average departure delay of over an hour**, making it the worst performer in the dataset by this metric. Even if the airport handles relatively few flights, passengers who use it face a high baseline risk that their flight will leave late.
+
+This illustrates an important point: **average performance can be terrible at specific locations**, even if the national system as a whole looks reasonable.
+
+# Part 3: Airline Performance & Local Pain Points
+
+So far we have focused on **time patterns** and **airport-level disruption**. But we do not know what a role does the airlines themselves play. Now, we will analyse how do airlines themselves look and where do they struggle the most.
+
+## 3.1 Extreme Outcomes by Airline
+
+First, we compare each airline’s **single worst delay** and **single earliest departure**.
+
+```{r}
+q1 <- read_csv("Q1-max_delay.csv")
+q2 <- read_csv("Q2-max_earlydepartures.csv")
+
+air_extremes <- q1 |>
+rename(MaxDelay = MaxDepDelayMinutes) |>
+inner_join(q2 |> rename(MaxEarly = MaxEarlyDepartureMinutes),
+by = "AirlineName")
+
+air_extremes
+
+```
+
+```{r}
+air_long <- air_extremes |>
+pivot_longer(cols = c(MaxDelay, MaxEarly),
+names_to = "Metric",
+values_to = "Minutes") |>
+mutate(Metric = recode(Metric,
+MaxDelay = "Max Delay (Bad)",
+MaxEarly = "Max Early (Good)"))
+
+ggplot(air_long,
+aes(x = reorder(AirlineName, Minutes),
+y = Minutes,
+fill = Metric)) +
+geom_col(position = "dodge") +
+coord_flip() +
+labs(
+title = "Airline Performance Extremes",
+subtitle = "Longest delay and earliest departure for each carrier",
+x = "Airline",
+y = "Minutes (+ Delay / – Early)",
+fill = "Metric"
+)
+```
+
+**Insights.**
+
+-   Every airline has at least one flight delayed by **many hundreds of minutes**; some reach or exceed **1,500–2,000 minutes** of delay (over a full day).
+
+-   Many airlines also have flights that depart **30–50 minutes early**.
+
+-   For passengers, both extremes are problematic:
+
+    -   Long delays can cause missed connections, added costs, and overnight stays.
+
+    -   Excessively early departures can cause travelers to miss flights despite arriving “on time” for the scheduled departure.
+
+These extremes suggest that while **average performance** may be acceptable, **tail events** are severe and can define the travel experience.
+
+## 3.2 Airline-Specific “Pain Points”
+
+So, a natural question is that, for each airline, at which airport does it have the **highest average departure delay?**
+
+```{r}
+q5 <- read_csv("Q5-each_avg_delay.csv")
+q5
+
+```
+
+Let’s focus on the worst combinations:
+
+```{r}
+q5_top10 <- q5 |>
+arrange(desc(Avg_Delay)) |>
+slice_head(n = 10)
+
+q5_top10
+
+```
+
+```{r}
+ggplot(q5_top10,
+aes(x = reorder(Airport_Name, Avg_Delay),
+y = Avg_Delay,
+fill = Airline_Name)) +
+geom_col() +
+coord_flip() +
+labs(
+title = "Top 10 Airline–Airport Combinations with Highest Average Delays",
+subtitle = "Local pain points where specific carriers struggle the most",
+x = "Airport (for that airline)",
+y = "Average Departure Delay (minutes)",
+fill = "Airline"
+)
+
+```
+
+**Insights.**
+
+-   Some **regional airports** show extremely high average delays for particular carriers (e.g., 70–100+ minutes on average). Often, these are locations with **lower flight counts** where repeated operational problems have a strong effect on the mean.
+
+-   Large hubs also appear on the list, but with more moderate average delays (e.g., 15–30 minutes). However, because they handle thousands of flights, even a modest average delay translates into a huge number of delayed passengers.
+
+-   From an airline’s perspective, this table is a **priority map**:
+
+    -   Improving performance at just a **handful of problem airports** could noticeably reduce customer complaints.
+
+    -   It also suggests where additional staffing, equipment, or schedule padding might be warranted.
+
+We can also see whether certain airports appear as pain points for **multiple airlines**:
+
+```{r}
+q5 |>
+count(Airport_Name, sort = TRUE) |>
+filter(n > 1)
+
+```
+
+Airports that appear more than once are **systemic bottlenecks**: they pose challenges for several carriers, hinting at structural issues such as runway constraints, weather patterns, or local infrastructure.
+
+# Conclusion
+
+Putting all the pieces together, the January 2018 US airline system reveals a clear pattern:
+
+1.  **Predictable volume cycles.**\
+    Flight activity follows a strong weekly rhythm, with **Mondays** and other weekdays under the greatest strain and **Saturdays** relatively quiet. This predictable loading pattern shapes when the system is most fragile.
+
+2.  **Weather-driven cancellations at major hubs.**\
+    Cancellations are heavily concentrated at large hub airports, and **weather** is the dominant cause—especially in winter. Disruptions at these hubs propagate through the entire network because so many itineraries connect there.
+
+3.  **Local delay hot spots.**\
+    While every airline faces occasional extreme delays and early departures, a closer look shows specific **airline–airport pairs** where average delays are consistently high. These “pain points” are where targeted operational improvements could have the greatest impact.
+
+### Practical Implications
+
+-   **For passengers**
+
+    -   Avoid very tight winter connections through big northern/midwestern hubs when possible.
+
+    -   Consider flying on **lower-volume days** like Saturday to reduce exposure to congestion.
+
+    -   Be especially cautious when itineraries involve airports that appear in the worst airline–airport combinations.
+
+-   **For airlines and airports**
+
+    -   Use weekly volume patterns to **align staffing and resources** with predictable peaks.
+
+    -   Prioritize investments in **weather resilience** (de-icing, snow removal, backup plans) at key hubs.
+
+    -   Focus delay-reduction efforts on the **specific routes and airports** identified as high-average-delay locations, rather than applying generic, system-wide tweaks.
+
+Ultimately, the data shows that airline reliability is not purely random. It is shaped by **when** flights operate, **where** they operate, and **how** airlines and airports manage weather and congestion at a relatively small number of critical points in the network.
